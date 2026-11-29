@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090812" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta
+      name="description"
+      content="A luminous lily slowly grows and opens in the dark."
+    />
+    <title>Luminous Lily</title>
+    <link rel="stylesheet" href="styles.css?v=5" />
+  </head>
+  <body>
+    <main class="scene">
+      <div class="light-pool" aria-hidden="true"></div>
+      <svg
+        class="flower"
+        viewBox="0 0 600 700"
+        role="img"
+        aria-labelledby="lily-title lily-description"
+      >
+        <title id="lily-title">A neon lily in bloom</title>
+        <desc id="lily-description">
+          A single pink lily grows from a seed, forms a closed flower bud, and
+          opens six pointed petals above a curved stem and two leaves.
+        </desc>
+        <defs>
+          <linearGradient id="stem-gradient" x1="290" y1="625" x2="312" y2="240" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#36cda9" />
+            <stop offset=".62" stop-color="#82f7c5" />
+            <stop offset="1" stop-color="#d5ffc5" />
+          </linearGradient>
+          <linearGradient id="leaf-gradient" x1="220" y1="510" x2="340" y2="405" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1cb89e" />
+            <stop offset=".55" stop-color="#50e5b3" />
+            <stop offset="1" stop-color="#b6ffca" />
+          </linearGradient>
+          <linearGradient id="petal-front-gradient" x1="275" y1="54" x2="330" y2="254" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffe2f7" />
+            <stop offset=".32" stop-color="#ff9be2" />
+            <stop offset=".7" stop-color="#f44bc5" />
+            <stop offset="1" stop-color="#a9229f" />
+          </linearGradient>
+          <linearGradient id="petal-back-gradient" x1="284" y1="36" x2="330" y2="252" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffb5eb" />
+            <stop offset=".45" stop-color="#f45bcf" />
+            <stop offset="1" stop-color="#941c8b" />
+          </linearGradient>
+          <linearGradient id="vein-gradient" x1="300" y1="65" x2="300" y2="244" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff3ff" stop-opacity=".85" />
+            <stop offset="1" stop-color="#ff9be2" stop-opacity=".12" />
+          </linearGradient>
+          <radialGradient id="anther-gradient">
+            <stop stop-color="#fff8b6" />
+            <stop offset=".55" stop-color="#ffcb73" />
+            <stop offset="1" stop-color="#f48b75" />
+          </radialGradient>
+          <radialGradient id="ground-glow">
+            <stop stop-color="#34efbf" stop-opacity=".24" />
+            <stop offset="1" stop-color="#34efbf" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse class="ground-glow" cx="300" cy="633" rx="190" ry="38" fill="url(#ground-glow)" />
+        <path class="ground-line" d="M92 631c70-14 136-14 208 0s140 14 208 0" />
+        <path class="ground-line ground-line-soft" d="M188 643c38-6 75-6 112 0s76 6 112 0" />
+
+        <g class="roots">
+          <path d="M300 630c-8 9-17 15-27 21m28-18c9 8 19 13 28 22m-29-20c-12 5-18 10-23 17" />
+        </g>
+        <g class="seed">
+          <ellipse cx="300" cy="626" rx="7" ry="10" transform="rotate(28 300 626)" />
+          <path d="M297 618c5 4 8 10 8 15" />
+        </g>
+
+        <g class="plant-sway">
+          <g class="stem">
+            <path class="stem-shadow" d="M300 625c18-85-7-153 5-240 7-51 9-93-5-143" />
+            <path class="stem-core" d="M300 625c18-85-7-153 5-240 7-51 9-93-5-143" />
+            <path class="stem-shine" d="M300 612c10-66-3-135 7-211" />
+          </g>
+
+          <g class="leaves">
+            <g class="leaf-growth leaf-growth-left">
+              <g class="leaf-sway leaf-sway-left">
+                <path class="leaf leaf-left" d="M302 493c-55-53-116-63-169-31 22 75 78 109 167 57 3-8 4-17 2-26Z" />
+                <path class="leaf-vein vein-left" d="M145 462c53 17 102 37 155 63m-98-42-21 20m69 2-12 22" />
+              </g>
+            </g>
+            <g class="leaf-growth leaf-growth-right">
+              <g class="leaf-sway leaf-sway-right">
+                <path class="leaf leaf-right" d="M306 426c39-67 97-91 158-69-17 79-68 121-152 92-4-7-6-15-6-23Z" />
+                <path class="leaf-vein vein-right" d="M454 365c-48 24-94 51-146 83m97-49 14 25m-61-1 5 25" />
+              </g>
+            </g>
+          </g>
+
+          <g class="lily">
+            <g class="lily-sway">
+              <g class="petals">
+                <g class="petal-unfurl petal-unfurl-0">
+                  <g transform="rotate(0 300 250)">
+                    <path class="petal petal-back" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+                <g class="petal-unfurl petal-unfurl-60">
+                  <g transform="rotate(60 300 250)">
+                    <path class="petal petal-front" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+                <g class="petal-unfurl petal-unfurl-120">
+                  <g transform="rotate(120 300 250)">
+                    <path class="petal petal-back" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+                <g class="petal-unfurl petal-unfurl-180">
+                  <g transform="rotate(180 300 250)">
+                    <path class="petal petal-front" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+                <g class="petal-unfurl petal-unfurl-240">
+                  <g transform="rotate(240 300 250)">
+                    <path class="petal petal-back" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+                <g class="petal-unfurl petal-unfurl-300">
+                  <g transform="rotate(300 300 250)">
+                    <path class="petal petal-front" d="M300 250C277 220 249 180 253 129c3-39 23-76 47-99 22 25 45 64 47 101 4 51-25 91-47 119Z" />
+                    <path class="petal-vein" d="M300 245c0-58 5-127 0-190" />
+                  </g>
+                </g>
+              </g>
+
+              <g class="stamens">
+                <path class="filament" d="M296 250c-6-22-17-45-28-63" />
+                <path class="filament" d="M299 249c-2-29-4-54-3-77" />
+                <path class="filament" d="M303 249c4-26 13-48 23-66" />
+                <path class="filament filament-dim" d="M292 251c-13-15-24-29-38-39" />
+                <path class="filament filament-dim" d="M307 249c11-18 25-32 40-43" />
+                <ellipse class="anther" cx="267" cy="184" rx="5" ry="8" transform="rotate(-27 267 184)" />
+                <ellipse class="anther" cx="296" cy="167" rx="5" ry="8" transform="rotate(-4 296 167)" />
+                <ellipse class="anther" cx="329" cy="180" rx="5" ry="8" transform="rotate(27 329 180)" />
+                <ellipse class="anther anther-dim" cx="254" cy="212" rx="4" ry="7" transform="rotate(-42 254 212)" />
+                <ellipse class="anther anther-dim" cx="347" cy="206" rx="4" ry="7" transform="rotate(42 347 206)" />
+                <path class="pistil" d="M300 249c2-29 3-49 1-68" />
+                <circle class="pistil-tip" cx="301" cy="178" r="5" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </main>
+  </body>
+</html>

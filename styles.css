@@ -1,0 +1,404 @@
+:root {
+  color-scheme: dark;
+  background: #090812;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #090812;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(50 23 71 / 42%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(13 64 58 / 20%), transparent 40%),
+    linear-gradient(180deg, #090812 0%, #100c1b 54%, #090e16 100%);
+}
+
+.light-pool {
+  position: absolute;
+  z-index: -1;
+  top: 54%;
+  left: 50%;
+  width: min(74vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(189 47 163 / 13%), rgb(51 37 88 / 8%) 38%, transparent 70%);
+  filter: blur(35px);
+  transform: translate(-50%, -50%);
+  animation: light-breathe 7s ease-in-out infinite alternate;
+}
+
+.flower {
+  display: block;
+  width: min(92vw, 620px);
+  max-height: 96svh;
+  overflow: visible;
+  filter: drop-shadow(0 20px 34px rgb(3 3 12 / 65%));
+}
+
+.ground-glow {
+  opacity: .8;
+  animation: ground-breathe 4s ease-in-out infinite alternate;
+}
+
+.ground-line {
+  fill: none;
+  stroke: rgb(110 244 197 / 40%);
+  stroke-width: 1.2;
+}
+
+.ground-line-soft {
+  stroke: rgb(110 244 197 / 15%);
+  stroke-width: .8;
+}
+
+.roots {
+  fill: none;
+  stroke: #42d9b4;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 5px rgb(64 248 194 / 55%));
+  animation: grow-roots 1.8s .8s cubic-bezier(.25, .6, .25, 1) forwards;
+}
+
+.seed {
+  fill: #56d9a8;
+  stroke: #bdffcb;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: split-seed 1.6s .1s ease-in-out forwards;
+}
+
+.seed path {
+  fill: none;
+  stroke: #104c45;
+}
+
+.stem-shadow,
+.stem-core,
+.stem-shine {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.stem-shadow {
+  stroke: #14594e;
+  stroke-width: 13;
+  opacity: .55;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: grow-shadow 4.4s .35s cubic-bezier(.25, .55, .25, 1) forwards;
+}
+
+.stem-core,
+.stem-shine {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+}
+
+.stem-core {
+  stroke: url(#stem-gradient);
+  stroke-width: 7;
+  filter: drop-shadow(0 0 8px rgb(91 255 204 / 75%));
+  animation: grow-stem 4.4s .55s cubic-bezier(.25, .55, .25, 1) forwards;
+}
+
+.stem-shine {
+  stroke: rgb(224 255 225 / 72%);
+  stroke-width: 1.3;
+  animation: grow-shine 3.6s 1.05s cubic-bezier(.25, .55, .25, 1) forwards;
+}
+
+.plant-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: plant-breeze 8s 8s ease-in-out infinite alternate;
+}
+
+.leaves {
+  opacity: 1;
+}
+
+.leaf-growth {
+  opacity: 0;
+  transform-box: fill-box;
+  transform: scale(.05);
+}
+
+.leaf-growth-left {
+  transform-origin: 100% 80%;
+  animation: unfurl-leaf 1.7s 2.35s cubic-bezier(.22, .62, .28, 1) forwards;
+}
+
+.leaf-growth-right {
+  transform-origin: 0 80%;
+  animation: unfurl-leaf 1.9s 3.15s cubic-bezier(.22, .62, .28, 1) forwards;
+}
+
+.leaf-sway {
+  transform-box: fill-box;
+}
+
+.leaf-sway-left {
+  transform-origin: 100% 80%;
+  animation: leaf-breeze 5.2s 8.3s ease-in-out infinite alternate;
+}
+
+.leaf-sway-right {
+  transform-origin: 0 80%;
+  animation: leaf-breeze 5.8s 8.8s ease-in-out infinite alternate-reverse;
+}
+
+.leaf {
+  fill: url(#leaf-gradient);
+  stroke: #b8ffdc;
+  stroke-opacity: .56;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 9px rgb(64 248 194 / 55%));
+}
+
+.leaf-right {
+  fill: #48d8b5;
+}
+
+.leaf-vein {
+  fill: none;
+  stroke: #d3ffd9;
+  stroke-linecap: round;
+  stroke-opacity: .55;
+  stroke-width: 1;
+}
+
+.lily {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: lily-rise 1.8s 5.85s cubic-bezier(.22, .62, .28, 1) forwards;
+}
+
+.lily-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lily-sway 6.4s 10.2s ease-in-out infinite alternate;
+}
+
+.petals {
+  overflow: visible;
+}
+
+.petal-unfurl {
+  transform-box: view-box;
+  transform-origin: 300px 250px;
+  transform: rotate(var(--closed-angle)) scale(.72);
+  animation: open-tepal 2.8s var(--open-delay) cubic-bezier(.33, .05, .22, .98) forwards;
+}
+
+.petal-unfurl-0 {
+  --closed-angle: 0deg;
+  --open-delay: 8.4s;
+}
+
+.petal-unfurl-60 {
+  --closed-angle: -60deg;
+  --open-delay: 8.52s;
+}
+
+.petal-unfurl-120 {
+  --closed-angle: -120deg;
+  --open-delay: 8.64s;
+}
+
+.petal-unfurl-180 {
+  --closed-angle: 180deg;
+  --open-delay: 8.76s;
+}
+
+.petal-unfurl-240 {
+  --closed-angle: 120deg;
+  --open-delay: 8.88s;
+}
+
+.petal-unfurl-300 {
+  --closed-angle: 60deg;
+  --open-delay: 9s;
+}
+
+.petal {
+  stroke: #ffd5f4;
+  stroke-opacity: .64;
+  stroke-width: 1.3;
+  filter: drop-shadow(0 0 11px rgb(255 81 208 / 72%));
+}
+
+.petal-back {
+  fill: url(#petal-back-gradient);
+}
+
+.petal-front {
+  fill: url(#petal-front-gradient);
+}
+
+.petal-vein {
+  fill: none;
+  stroke: url(#vein-gradient);
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  opacity: .74;
+}
+
+.stamens {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translateY(8px) scale(.92);
+  animation: reveal-stamens 1.2s 10.9s ease-out forwards;
+}
+
+.filament {
+  fill: none;
+  stroke: #ffd990;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 4px rgb(255 193 111 / 70%));
+}
+
+.filament-dim {
+  stroke: #f4bc8e;
+  stroke-width: 1.8;
+}
+
+.anther {
+  fill: url(#anther-gradient);
+  filter: drop-shadow(0 0 6px rgb(255 190 96 / 90%));
+}
+
+.anther-dim {
+  opacity: .85;
+}
+
+.pistil {
+  fill: none;
+  stroke: #fff1a5;
+  stroke-linecap: round;
+  stroke-width: 2.8;
+}
+
+.pistil-tip {
+  fill: #fff4bd;
+  filter: drop-shadow(0 0 6px rgb(255 220 145 / 90%));
+}
+
+@keyframes grow-stem {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes grow-shine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes grow-shadow {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes grow-roots {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes split-seed {
+  18% { opacity: 1; transform: scale(.85); }
+  45% { opacity: 1; transform: scale(1); }
+  72% { opacity: .8; transform: scale(.88); }
+  to { opacity: 0; transform: scale(.62); }
+}
+
+@keyframes unfurl-leaf {
+  0% { opacity: 0; transform: scale(.05) rotate(-13deg); }
+  62% { opacity: 1; transform: scale(.88) rotate(3deg); }
+  84% { opacity: 1; transform: scale(1.025) rotate(-1.3deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes lily-rise {
+  0% { opacity: 0; transform: translateY(18px); }
+  70% { opacity: 1; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes open-tepal {
+  72% { transform: rotate(0deg) scale(1.035); }
+  to { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes reveal-stamens {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lily-sway {
+  from { transform: rotate(-.8deg); }
+  to { transform: rotate(.8deg); }
+}
+
+@keyframes leaf-breeze {
+  from { transform: rotate(-1.1deg); }
+  to { transform: rotate(1.1deg); }
+}
+
+@keyframes plant-breeze {
+  from { transform: rotate(-.35deg); }
+  to { transform: rotate(.35deg); }
+}
+
+@keyframes ground-breathe {
+  from { opacity: .48; }
+  to { opacity: .88; }
+}
+
+@keyframes light-breathe {
+  from { opacity: .62; transform: translate(-50%, -50%) scale(.9); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@media (max-width: 480px) {
+  .flower {
+    width: 96vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
